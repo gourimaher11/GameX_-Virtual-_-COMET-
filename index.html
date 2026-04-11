@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marvel Arcade: Dimensions</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <div id="level-display">WAVE 1</div>
+      <div id="score-display">SCORE: 000000 | HIGH: <span id="high-score">000000</span></div>
+
+      <div id="bottom-controls">
+        <button id="exit-btn"  class="ctrl-btn" onclick="exitGame()">❌ EXIT</button>
+        <button id="pause-btn" class="ctrl-btn" onclick="togglePause()">⏸ PAUSE</button>
+        <button id="sound-btn" class="ctrl-btn" onclick="toggleSoundUI()">🔊 SOUND ON</button>
+      </div>
+
+      <div id="ui-layer">
+        <div class="health-box">
+          <div id="hero-name">HERO</div>
+          <div class="health-bar-bg">
+            <div id="hero-hp" class="health-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="health-box" style="text-align: right">
+          <div style="color: #f15bb5; text-shadow: 0 0 5px #f15bb5">VILLAIN FORCES</div>
+          <div class="health-bar-bg">
+            <div id="villains-hp" class="health-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- START MENU -->
+      <div id="start-menu">
+        <div class="menu-title">MARVEL ARCADE</div>
+
+        <div id="menu-start" class="menu-section active">
+          <button class="btn start" onclick="goToMenu('menu-arena')">START GAME</button>
+        </div>
+
+        <div id="menu-arena" class="menu-section">
+          <div class="menu-subtitle">SELECT ARENA</div>
+          <div class="grid-options">
+            <button class="btn btn-space"  onclick="selectArena('space')">SPACE</button>
+            <button class="btn btn-city"   onclick="selectArena('city')">CITY</button>
+            <button class="btn btn-island" onclick="selectArena('island')">ISLAND</button>
+          </div>
+        </div>
+
+        <div id="menu-hero" class="menu-section">
+          <div class="menu-subtitle">SELECT HERO</div>
+          <div id="hero-options" class="grid-options"></div>
+        </div>
+
+        <div id="menu-diff" class="menu-section">
+          <div class="menu-subtitle">SELECT DIFFICULTY</div>
+          <div class="grid-options">
+            <button class="btn" style="border-color:#00f5d4" onclick="startGame('easy')">EASY</button>
+            <button class="btn" style="border-color:#ffb703" onclick="startGame('normal')">MEDIUM</button>
+            <button class="btn" style="border-color:#d62828" onclick="startGame('hard')">HARD</button>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas" width="900" height="600"></canvas>
+    </div>
+
+    <div class="controls-text">
+      [ARROWS / WASD] Move &amp; Jump &nbsp;|&nbsp; [SPACE] Attack &nbsp;|&nbsp;
+      [SHIFT] Dash &nbsp;|&nbsp; [M] Toggle Sound &nbsp;|&nbsp; [P] Pause
+    </div>
+
+    <!--
+      Script load order matters:
+      1. data      – constants (ART, COLORS, HERO_CONFIG, GAME_CFG)
+      2. audio     – Audio engine
+      3. input     – keyboard handler
+      4. renderer  – canvas + drawSprite (exposes `ctx`)
+      5. entities  – Particle, Projectile, Player, Enemy  (need ctx, ART, COLORS, HERO_CONFIG, Audio, Input)
+      6. scroller  – Scroller  (needs ctx)
+      7. ui        – menu functions (need engine ref, Audio, GAME_CFG)
+      8. game      – Game class + loop (needs everything above)
+    -->
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/scroller.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
